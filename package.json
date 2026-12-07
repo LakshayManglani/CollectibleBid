@@ -1,0 +1,16 @@
+{
+  "name": "auction-platform-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.34.6",
+  "scripts": {
+    "build:program": "NO_DNA=1 anchor build",
+    "test:program": "NO_DNA=1 anchor test",
+    "test:e2e": "pnpm --filter @auction/sdk test:e2e",
+    "test:devnet": "pnpm --filter @auction/sdk test:devnet",
+    "test:web": "pnpm --filter @auction/web test",
+    "sdk:gen": "pnpm --filter @auction/sdk gen",
+    "typecheck": "pnpm -r typecheck",
+    "dev:web": "pnpm --filter @auction/web dev",
+    "build:web": "pnpm --filter @auction/web build"
+  }
+}
