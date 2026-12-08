@@ -1,0 +1,22 @@
+skip_local_validator = true
+
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+auction_platform = "9ihKvT5XyzYtnaForWvbxx7cjQnuartLRhDzgGi3zxaE"
+
+[programs.devnet]
+auction_platform = "9ihKvT5XyzYtnaForWvbxx7cjQnuartLRhDzgGi3zxaE"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]
