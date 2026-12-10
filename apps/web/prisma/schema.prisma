@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AuthNonce {
+  id            String    @id @default(cuid())
+  nonce         String    @unique
+  walletAddress String
+  expiresAt     DateTime
+  usedAt        DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([walletAddress])
+}
+
+model UserProfile {
+  id            String   @id @default(cuid())
+  walletAddress String   @unique
+  displayName   String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model PrivateListingContact {
+  id             String   @id @default(cuid())
+  assetPda       String   @unique
+  sellerWallet   String
+  contactChannel String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([sellerWallet])
+}
+
+model FulfillmentShipping {
+  id              String   @id @default(cuid())
+  assetPda        String   @unique
+  winnerWallet    String
+  shippingName    String
+  shippingAddress String
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([winnerWallet])
+}
